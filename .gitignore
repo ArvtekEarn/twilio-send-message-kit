@@ -1,0 +1,7 @@
+node_modules/
+.env.local
+.secret.local
+*.log
+firestore-debug.log
+firebase-debug.log
+integration/firebase.renamed.json

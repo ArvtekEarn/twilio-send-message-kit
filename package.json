@@ -1,0 +1,53 @@
+{
+  "name": "twilio-send-message-kit",
+  "version": "0.1.0",
+  "description": "Maintained replacement for the 'Send Messages with Twilio' Firebase Extension (twilio/send-message), as a Firebase function kit: same settings and function names, firebase-functions 7, Node 24",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArvtekEarn/twilio-send-message-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ArvtekEarn/twilio-send-message-kit/issues"
+  },
+  "keywords": [
+    "firebase",
+    "twilio",
+    "sms",
+    "whatsapp",
+    "firestore",
+    "firebase-extensions",
+    "send-message",
+    "cloud-functions",
+    "function-kit",
+    "firebase-function-kit"
+  ],
+  "main": "src/index.js",
+  "files": [
+    "src/*.js",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "docs"
+  ],
+  "engines": {
+    "node": "24"
+  },
+  "scripts": {
+    "test": "jest",
+    "smoke": "node tests/smoke.js",
+    "test:integration": "bash integration/run.sh",
+    "prepublishOnly": "npm test && npm run smoke"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.6.0",
+    "firebase-functions": "^7.4.0",
+    "twilio": "^6.4.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.17",
+    "@babel/plugin-transform-modules-commonjs": "^7.29.17",
+    "jest": "^29.7.0"
+  }
+}

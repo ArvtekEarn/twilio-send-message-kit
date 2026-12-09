@@ -1,0 +1,16 @@
+{
+  "functions": [
+    {
+      "source": "..",
+      "codebase": "kit",
+      "ignore": ["node_modules", "integration", "tests", ".git"],
+      "prefix": "ext-send-message"
+    }
+  ],
+  "emulators": {
+    "firestore": { "port": 8080 },
+    "functions": { "port": 5001 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}

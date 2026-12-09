@@ -1,0 +1,11 @@
+twilio-send-message-kit
+Copyright 2026 ArvtekEarn contributors
+
+This product is a modified version of the "Send Messages with Twilio" Firebase Extension (send-message 0.3.4),
+https://github.com/twilio-labs/twilio-firebase-extensions/tree/main/send-message
+Copyright 2021 Twilio Inc., licensed under the Apache License, Version 2.0.
+
+Changes: ported from TypeScript to JavaScript, moved to firebase-functions 7 / firebase-admin 14 / twilio 6 and
+Node.js 24, packaged as Cloud Functions for a codebase instead of an extension, and the fixes listed in CHANGELOG.md.
+Files under docs/EXTENSION-* and docs/extension.yaml are the original extension's, unchanged.
+Not affiliated with or endorsed by Twilio Inc. or Google LLC.
