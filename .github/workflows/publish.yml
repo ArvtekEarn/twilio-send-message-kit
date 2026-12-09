@@ -44,7 +44,8 @@ jobs:
       - name: Publish
         if: ${{ (github.event_name == 'push' && github.ref_type == 'tag') || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) }}
         run: npm publish --provenance --access public
-        # Fallback if trusted publishing ever fails: uncomment the two lines below
-        # (needs the NPM_TOKEN org secret, a granular token that bypasses 2FA).
-        # env:
-        #   NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        # First publish only (0.1.0): npm can't attach a trusted publisher to a package that doesn't exist yet,
+        # so this one uses the NPM_TOKEN org secret. Once the trusted publisher is saved on npmjs.com,
+        # remove these two lines: OIDC takes over (npm prefers OIDC when both are present).
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
