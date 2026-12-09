@@ -1,7 +1,7 @@
 {
   "name": "twilio-send-message-kit",
   "version": "0.1.0",
-  "description": "Maintained replacement for the 'Send Messages with Twilio' Firebase Extension (twilio/send-message), as a Firebase function kit: same settings and function names, firebase-functions 7, Node 24",
+  "description": "Replacement for the archived Firebase Twilio extension (Send Messages with Twilio, twilio/send-message) as a Firebase function kit: same settings and function names, firebase-functions 7, Node 24",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -20,7 +20,16 @@
     "send-message",
     "cloud-functions",
     "function-kit",
-    "firebase-function-kit"
+    "firebase-function-kit",
+    "firebase-twilio",
+    "twilio-extension",
+    "firebase-extension",
+    "firebase-extension-replacement",
+    "send-messages-with-twilio",
+    "twilio-firebase-extensions",
+    "firestore-twilio",
+    "function-kits",
+    "firebase-functions"
   ],
   "main": "src/index.js",
   "files": [

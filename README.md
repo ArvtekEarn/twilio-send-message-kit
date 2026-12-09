@@ -1,6 +1,11 @@
-# twilio-send-message-kit
+# twilio-send-message-kit: replacement for the archived Firebase Twilio extension (Send Messages with Twilio)
 
 [![ci](https://github.com/ArvtekEarn/twilio-send-message-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/ArvtekEarn/twilio-send-message-kit/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/twilio-send-message-kit)](https://www.npmjs.com/package/twilio-send-message-kit)
+
+The `twilio/send-message` Firebase Extension is archived, still declares the decommissioned Node.js 18 runtime, and
+Firebase Extensions shut down on 31 March 2027. This kit is a drop-in alternative: same Firestore documents, same
+function names, Node 24.
 
 A maintained replacement for the **Send Messages with Twilio** Firebase Extension (`twilio/send-message`), shipped as
 ordinary Cloud Functions you deploy from your own repo. Same settings, same function names, same Firestore documents:
@@ -26,8 +31,9 @@ What's different from the extension 0.3.4:
   media were silently dropped for anyone following the README).
 - Full list: [CHANGELOG.md](CHANGELOG.md).
 
-> Status: 0.1.0, not yet on npm. Unit, smoke and emulator end-to-end tests pass (see [Tests](#tests)); not yet run
-> against a real Twilio account or a real extension export by us: try it on a staging project first.
+> Status: 0.1.0 [on npm](https://www.npmjs.com/package/twilio-send-message-kit). Unit, smoke and emulator end-to-end
+> tests pass (see [Tests](#tests)); not yet run against a real Twilio account or a real extension export by us: try it
+> on a staging project first.
 
 ## Migrate from the extension in 10 minutes
 
@@ -114,6 +120,20 @@ send a missed document, update it with `{ "delivery.state": "PENDING" }`: the ki
 | Fixes | None: repository archived Jan 2026 | Maintained here |
 | Work | None now; a forced migration later | ~10 minutes now |
 
+## Alternatives to the Send Messages with Twilio extension
+
+The extension (`twilio/send-message`, repo `twilio-labs/twilio-firebase-extensions`) has no official successor: Twilio
+archived it and extensions.dev lists no publisher function kit. The options, as of Dec 2026:
+
+| Option | Your app changes? | Work | Trade-off |
+|---|---|---|---|
+| Keep the installed extension | No | None now | Node 18 runtime: reinstall/reconfigure expected to fail; frozen after 31 Mar 2027; no fixes |
+| **This kit** | No: same documents, same function names, same status webhook URL | ~10 minutes ([above](#migrate-from-the-extension-in-10-minutes)) | Community-maintained fork |
+| Fork the extension yourself | No, if you keep the document format | Days: [Google's publisher guide](https://firebase.google.com/docs/extensions/publishers/migrate) (2nd gen triggers, params, secrets) | You maintain it; this kit is that work, done and tested |
+| Call Twilio from your own Cloud Function | Maybe | Hours: a Firestore trigger + the `twilio` SDK + a status webhook with signature check | You rebuild retries, status tracking and secret handling |
+
+Disclosure: this README belongs to the kit.
+
 ## Settings
 
 Same names and defaults as the extension, read from the codebase's `.env`; the token from Secret Manager.
@@ -150,3 +170,10 @@ Not covered without a real account: Twilio-side rules (trial accounts, WhatsApp 
 ## Licence
 
 Apache-2.0, as the original. See [NOTICE](NOTICE). Not affiliated with or endorsed by Twilio Inc. or Google.
+
+---
+
+**Other Firebase exit kits** (maintained replacements for third-party Firebase Extensions left without a successor):
+[firestore-stripe-payments-kit](https://github.com/ArvtekEarn/firestore-stripe-payments-kit) (Run Payments with Stripe),
+[mailchimp-firebase-sync-kit](https://github.com/ArvtekEarn/mailchimp-firebase-sync-kit) (Manage Marketing with Mailchimp).
+Full list: [Firebase exit kits](https://arvtekearn.github.io/firestore-stripe-payments-kit/firebase-exit-kits/).
